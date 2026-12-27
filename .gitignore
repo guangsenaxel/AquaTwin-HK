@@ -1,0 +1,15 @@
+node_modules/
+__pycache__/
+.DS_Store
+# 打包的中间结果；对外发布的那一份由 npm run release 放到 docs/index.html
+/aquatwin-web/dist/
+# 原始 LiDAR 图幅约 90 MB，需要时运行 aquatwin-model/get_tiles.py 下载
+/data/
+# 训练用的推演数据约 3.4 GB，用 make_data.py 重新生成
+/aquatwin-model/runs/
+/aquatwin-model/score.json
+/aquatwin-model/plans.json
+# 只留在本机
+/.claude/
+/research_results/
+*.pdf
