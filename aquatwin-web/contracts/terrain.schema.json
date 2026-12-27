@@ -1,0 +1,292 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Terrain v2.0 沙盘",
+  "type": "object",
+  "required": [
+    "terrainVersion",
+    "id",
+    "name",
+    "synthetic",
+    "source",
+    "nx",
+    "nz",
+    "cellM",
+    "originHK1980",
+    "groundM",
+    "edgeM",
+    "building",
+    "roofM",
+    "catchCells",
+    "inflow",
+    "upstreamKm2",
+    "walls",
+    "exits",
+    "regions",
+    "sites"
+  ],
+  "properties": {
+    "terrainVersion": {
+      "const": "2.0"
+    },
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "synthetic": {
+      "type": "boolean",
+      "description": "true = 合成地形，页面会显示提示"
+    },
+    "source": {
+      "type": "string",
+      "description": "数据来源和授权，页面和报告都会照录"
+    },
+    "nx": {
+      "type": "integer",
+      "minimum": 2,
+      "description": "列数，东西向"
+    },
+    "nz": {
+      "type": "integer",
+      "minimum": 2,
+      "description": "行数，南北向"
+    },
+    "cellM": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "originHK1980": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "网格西北角的香港 1980 坐标 [东, 北]，m"
+    },
+    "groundM": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "description": "不含建筑的地面高程，长度 nx*nz"
+    },
+    "edgeM": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        }
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "窗口外侧一圈的地面：北、南、西、东"
+    },
+    "building": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "description": "格子编号 idx = row*nx+col"
+    },
+    "roofM": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "description": "屋顶高程，与 building 一一对应，只用来画图"
+    },
+    "catchCells": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "description": "每格收几格的雨：屋顶的雨算到最近的地面格"
+    },
+    "inflow": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "description": "[格子编号, 占山坡来水的比例]，比例之和为 1"
+    },
+    "upstreamKm2": {
+      "type": "number",
+      "description": "上游集水面积"
+    },
+    "walls": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 4,
+        "maxItems": 4,
+        "description": "[方向, 行, 列, 墙顶高程]。方向 0 是这一格的东侧格边，1 是南侧格边"
+      },
+      "description": "现有矮墙"
+    },
+    "exits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "row",
+          "col",
+          "widthM",
+          "sillM",
+          "offsetM"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "row": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "col": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "widthM": {
+            "type": "number",
+            "description": "有效宽度，估计值"
+          },
+          "sillM": {
+            "type": "number",
+            "description": "门槛高出这一格地面多少"
+          },
+          "offsetM": {
+            "type": "number",
+            "description": "出口实际地面与这一格平均地面之差；防水板高度要加上它"
+          }
+        }
+      },
+      "description": "车站出口"
+    },
+    "regions": {
+      "type": "object",
+      "required": [
+        "east",
+        "west",
+        "shop",
+        "pit"
+      ],
+      "properties": {
+        "east": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "格子编号 idx = row*nx+col"
+        },
+        "west": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "格子编号 idx = row*nx+col"
+        },
+        "shop": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "格子编号 idx = row*nx+col"
+        },
+        "pit": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "格子编号 idx = row*nx+col"
+        }
+      },
+      "description": "统计水深用的四个区域：龙翔道东行线、西行线、店铺门前、下沉广场"
+    },
+    "sites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "short",
+          "kind",
+          "levels",
+          "note",
+          "lengthM"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "short": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "wall",
+              "gap",
+              "sill"
+            ],
+            "description": "wall 沿格边立墙；gap 打开中央石壆；sill 给出口加防水板"
+          },
+          "levels": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "description": "各档的数值，第 0 档必须是 0。wall、sill 是高度 m，gap 是开口总长 m"
+          },
+          "note": {
+            "type": "string"
+          },
+          "lengthM": {
+            "type": "number",
+            "description": "挡板真实长度，gap 为 0"
+          },
+          "faces": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 4,
+              "description": "[方向, 行, 列, 墙脚高程]。方向 0 是这一格的东侧格边，1 是南侧格边；gap 只有前三项，按从先开到后开排列"
+            }
+          },
+          "exits": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "description": "可选措施"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "place": "示例点（编造的数字，只演示格式）",
+  "source": "synthetic",
+  "readings": [{ "at": 0, "depthM": 0.05 }, { "at": 5, "depthM": 0.14 }, { "at": 10, "depthM": 0.27 }, { "at": 15, "depthM": 0.38 }],
+  "forecasts": [
+    { "issued": 0, "inputThrough": 0, "target": 5, "depthM": 0.12 },
+    { "issued": 5, "inputThrough": 5, "target": 10, "depthM": 0.25 },
+    { "issued": 0, "inputThrough": 0, "target": 10, "depthM": 0.2 },
+    { "issued": 5, "inputThrough": 5, "target": 15, "depthM": 0.42 }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Frame header v2.0 逐分钟水情的头部",
+  "type": "object",
+  "required": [
+    "frameVersion",
+    "terrainId",
+    "source",
+    "nx",
+    "nz",
+    "cellM",
+    "minutes",
+    "fields",
+    "dtype",
+    "scale",
+    "scenario",
+    "actions",
+    "exitsM3"
+  ],
+  "properties": {
+    "frameVersion": {
+      "const": "2.0"
+    },
+    "terrainId": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "description": "谁算出来的，例如 physics-numpy、physics-browser、world-model"
+    },
+    "nx": {
+      "type": "integer"
+    },
+    "nz": {
+      "type": "integer"
+    },
+    "cellM": {
+      "type": "number"
+    },
+    "minutes": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "fields": {
+      "const": [
+        "h",
+        "hu",
+        "hv"
+      ]
+    },
+    "dtype": {
+      "const": "int16"
+    },
+    "scale": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "scenario": {
+      "type": "object",
+      "description": "同 plan.schema.json"
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "siteId",
+          "level"
+        ],
+        "properties": {
+          "siteId": {
+            "type": "string"
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "第几档，0 是不做"
+          }
+        }
+      }
+    },
+    "exitsM3": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        }
+      },
+      "description": "各出口累计进水：[第几个分钟][出口]，出口顺序同 terrain"
+    }
+  }
+}

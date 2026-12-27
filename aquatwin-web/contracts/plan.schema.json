@@ -1,0 +1,79 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Plan v2.0 降雨与方案",
+  "type": "object",
+  "required": [
+    "planVersion",
+    "terrainId",
+    "scenario",
+    "actions"
+  ],
+  "properties": {
+    "planVersion": {
+      "const": "2.0"
+    },
+    "terrainId": {
+      "type": "string"
+    },
+    "scenario": {
+      "type": "object",
+      "required": [
+        "rainMmH",
+        "inflowM3s",
+        "drainMmH",
+        "minutes"
+      ],
+      "properties": {
+        "rainMmH": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 300,
+          "description": "雨强"
+        },
+        "inflowM3s": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 50,
+          "description": "北面山坡汇入、没被雨水管接走的水"
+        },
+        "drainMmH": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 200,
+          "description": "雨水管实际能排走多少，已扣除堵塞"
+        },
+        "minutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120
+        }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "siteId",
+          "level"
+        ],
+        "properties": {
+          "siteId": {
+            "type": "string"
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "第几档，0 是不做"
+          }
+        }
+      },
+      "description": "只列出要做的措施；没列出的是第 0 档"
+    },
+    "readyMin": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "第几分钟装好，此前按现状算；不填就是第 0 分钟已经装好"
+    }
+  }
+}

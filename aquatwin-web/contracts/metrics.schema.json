@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Metrics v2.0 指标",
+  "type": "object",
+  "required": [
+    "stationM3",
+    "eastCm",
+    "westCm",
+    "shopCm",
+    "floodedM2"
+  ],
+  "description": "五条逐分钟曲线，长度都是 minutes+1，第 0 项是方案生效时",
+  "properties": {
+    "stationM3": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0
+      },
+      "description": "全站累计进水 m³"
+    },
+    "eastCm": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0
+      },
+      "description": "龙翔道东行线平均水深 cm"
+    },
+    "westCm": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0
+      },
+      "description": "龙翔道西行线平均水深 cm"
+    },
+    "shopCm": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0
+      },
+      "description": "店铺门前和下沉广场的平均水深 cm"
+    },
+    "floodedM2": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0
+      },
+      "description": "水深超过 10 cm 的面积 m²，不含建筑"
+    }
+  }
+}
